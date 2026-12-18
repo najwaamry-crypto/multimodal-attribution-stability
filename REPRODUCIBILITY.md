@@ -42,7 +42,7 @@ Ablation replaces one normalized embedding with zero. Deletion examines eight su
 
 ## Historical test and correction
 
-The researcher reported that all four E02 checkpoint digests matched the pinned historical lock. Each checkpoint recorded reference-order selection and agreed with the current multiseed source. Selected epochs were 4 (seed 7), 6 (19), 14 (123) and 10 (2026). The trainer revision itself was outside the cryptographic lock. The historical seed-42 pilot selected the six-order mean. Reconcile this distinction in the manuscript before publication.
+The researcher reported that all four E02 checkpoint digests matched the pinned historical lock. Each checkpoint recorded reference-order selection and agreed with the current multiseed source. Selected epochs were 4 (seed 7), 6 (19), 14 (123) and 10 (2026). The trainer revision itself was outside the cryptographic lock. The historical seed-42 pilot selected the six-order mean. This pilot is excluded from the four-seed study.
 
 E20c is the unchanged historical evaluator. Its locked test covers four H1 prediction models and only E01/E02 attributions. Its analysis merged displacement scalars but omitted reference profiles required by later calculations. Do not rerun test inference to repair this join. E23b retains both reference profiles and reads saved per-order predictions and attributions without inference. It checks completeness, hashes and output collisions. Its paired bootstrap averages E02 minus E01 within participant across orders and fixed seeds, then resamples 164 participants 10,000 times with RNG seed 20261122 for percentile intervals.
 
@@ -72,7 +72,7 @@ The synthetic test copies the evaluator, normalization script and configuration 
 | Figures 1–2 | Workflow and experimental design schematics in `figures/generate_figure1.py` and `figures/generate_figure2.py` |
 | Figures 3–5 | Rendered by `figures/generate_result_figures.py` from the archived aggregate CSV. Calculation sources are E23b/H2_2n, H2_4b/H2_5 series and A5/H3 respectively |
 
-Also missing are descriptive class recall, multiclass Brier score, ECE-10, PET-majority controls, chance-adjusted kappa and the seed-123 GI feature-cancellation and feature-level absolute aggregation diagnostic. The final source search did not locate complete implementations. Before submission, disclose these gaps to the editor and clarify the definitions and coverage in the manuscript. Full reproduction remains unverified. Redrawing a panel does not reproduce its upstream analysis.
+Also missing are descriptive class recall, multiclass Brier score, ECE-10, PET-majority controls, Cohen’s kappa and the seed-123 GI feature-cancellation and feature-level absolute aggregation diagnostic. The final source search did not locate complete implementations. Full reproduction remains unverified. Redrawing a panel does not reproduce its upstream analysis.
 
 ## Changes relative to the 38 original files
 
@@ -83,7 +83,7 @@ Also missing are descriptive class recall, multiclass Brier score, ECE-10, PET-m
 | H2_5f, three H2_5h scripts, H2_5j and H2_5l | Remove the console print of reference identifiers. Private protocol pairing remains intact |
 | E23b | Import os, read the private manifest pin from H1_FROZEN_MANIFEST_SHA256 and reject a missing value. Retain the digest of the distributed E20c source and the original comparisons |
 
-The other nine files are unchanged. The six new root files are documentation, draft citation metadata, environment pins and a default-deny ignore list. No model, selection, metric, resampling or split logic was edited.
+The other nine files are unchanged. The initial six root files provided documentation, citation metadata, environment pins and a default-deny ignore list. No model, selection, metric, resampling or split logic was edited.
 
 ## Phase 3 software checks
 
@@ -110,6 +110,6 @@ The figure requirements select no packages on other Python versions. All three s
 | 5B | Validation, top-1 ablation agreement | 6 |
 | 5C | Validation, signed deletion midrank | 6 |
 
-The integration check rendered ten outputs in a temporary directory with Python 3.12.3, Matplotlib 3.11.2 and NumPy 2.5.4. The archived interpreter environments were unavailable. At a 900-pixel comparison scale, PDFs for Figures 2–5 matched the archived PDF renderings. Figure 1 differed visually at that scale but its extracted text matched after whitespace normalization. A repeat comparison using Poppler at 900 pixels confirmed this difference. The archived Figure 1 PDF identifies Matplotlib 3.8.4 and the new PDF identifies 3.11.2. Both embed DejaVu Sans regular and bold, with different font subsets. Layout-aware extracted text matches after removing whitespace. Neither a font substitution nor a single cause has been established. Compare again in the archived environment before substituting a new Figure 1. The four PNG dimensions matched and their file bytes differed. No rendered artifacts are distributed.
+The v1.0.0 check regenerated all five figures successfully, producing ten outputs in a temporary directory with Python 3.12.3, Matplotlib 3.11.2 and NumPy 2.5.4. The archived interpreter environments were unavailable. At a 900-pixel comparison scale, PDFs for Figures 2–5 matched the archived PDF renderings. Figure 1 differed visually at that scale but its extracted text matched after whitespace normalization. A repeat comparison using Poppler at 900 pixels confirmed this difference. The archived Figure 1 PDF identifies Matplotlib 3.8.4 and the new PDF identifies 3.11.2. Both embed DejaVu Sans regular and bold, with different font subsets. Layout-aware extracted text matches after removing whitespace. Neither a font substitution nor a single cause has been established. Compare again in the archived environment before substituting a new Figure 1. The four PNG dimensions matched and their file bytes differed. No rendered artifacts are distributed.
 
 The CSV was checked for unique panel/model/metric combinations, expected model coverage, numeric bounds, standard deviation availability and agreement of shared means across panels. The plots preserve the supplied values. No underlying statistical estimates were recomputed. The schematics summarize the design. Locked-test IG applies to E01 and E02 only, and the Figure 2 control labels do not supply the missing analysis scripts.

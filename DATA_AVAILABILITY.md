@@ -2,6 +2,8 @@
 
 The [Alzheimer’s Disease Neuroimaging Initiative (ADNI)](https://adni.loni.usc.edu/) controls access to the underlying data. Follow ADNI’s data access process and applicable agreements. Authorization to use ADNI does not supply the study-specific embeddings, partitions or checkpoints. De-identification alone does not authorize redistribution.
 
+The MIT software license grants no access to ADNI data and no rights to restricted derivatives or trained checkpoints.
+
 This package includes software, configuration, documentation and aggregate plotting values. Access to ADNI resources and derived study artifacts must be arranged separately through the applicable access process and study custodians. The code grants no data access. The original imaging pipelines, supervised upstream encoder, embedding extraction and split generation are outside this release.
 
 ## Authorized local inputs

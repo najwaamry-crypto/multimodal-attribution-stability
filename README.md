@@ -1,6 +1,6 @@
 # Attribution Stability and Latent-Space Perturbation Agreement in Multimodal Alzheimer's Disease Classification
 
-Research software for a manuscript in preparation for *Neuroinformatics*. **Proposed version v1.0.0 is unreleased.** **Reproducibility starts from frozen MRI, FDG-PET and clinical embeddings.** The repository includes aggregate figure values. It contains no participant records or trained models.
+Research software for a manuscript in preparation for *Neuroinformatics*. **Software version v1.0.0.** **Reproducibility starts from frozen MRI, FDG-PET and clinical embeddings.** The repository includes aggregate figure values. It contains no participant records or trained models.
 
 Similar predictions can conceal different explanations. This study evaluates existing fusion architectures and asks three questions.
 
@@ -72,8 +72,10 @@ Figures 1 and 2 are self-contained diagrams. Figures 3–5 use [46 archived aggr
 
 - Table 1 cohort summary generator and a unified Table 2 parameter-count report.
 - Table 3 across-seed reporting script, class recall, multiclass Brier score and ECE-10.
-- PET-majority controls, chance-adjusted kappa and the seed-123 GI cancellation and feature-level absolute aggregation diagnostic.
+- PET-majority controls, Cohen’s kappa and the seed-123 GI cancellation and feature-level absolute aggregation diagnostic.
 
 ## Citation and rights
 
-See [CITATION.cff](CITATION.cff) for the manuscript title and authors. Cite the exact software commit used. No publication DOI or approved software license is supplied. ADNI access requires separate authorization. See [data restrictions](DATA_AVAILABILITY.md) and [proposed release notes](RELEASE_NOTES_v1.0.0.md).
+See [CITATION.cff](CITATION.cff) for the manuscript title and authors. Cite software version v1.0.0 or the exact commit used. See the [release notes](RELEASE_NOTES_v1.0.0.md).
+
+The [MIT License](LICENSE) covers the authors’ original software and accompanying documentation. It grants no rights to ADNI data, restricted derived artifacts, model checkpoints or third-party materials. Dependencies retain their own licenses. See [data restrictions](DATA_AVAILABILITY.md).
