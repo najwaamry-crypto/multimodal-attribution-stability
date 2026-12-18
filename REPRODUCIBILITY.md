@@ -34,7 +34,7 @@ Run from the repository root (required by H2_5j and H3_1, which use Path.cwd()) 
 
 Short codes identify unique filename prefixes under scripts/. H2_2f and E20c supply dynamically loaded definitions. Using E20c helpers for validation does not invoke its test entry point.
 
-Seeds are 7, 19, 123 and 2026. All trainers select by validation macro one-vs-rest AUC in MRI → PET → clinical order. Improvement tolerances are 1e-6 for H1 and 1e-10 for Transformers. E02 samples one permutation per training minibatch. Its six validation scores do not determine the selected checkpoint. The pilot JSON seed 42 is overridden by each H1 multiseed script.
+Seeds are 7, 19, 123 and 2026. All trainers select by validation macro one-vs-rest AUC in MRI → PET → clinical order. Improvement tolerances are 1e-6 for H1 and 1e-10 for Transformers. E02 samples one permutation per training minibatch. Selection uses only the reference score, never the mean across six orders. The pilot JSON seed 42 is overridden by each H1 multiseed script.
 
 For order comparisons, keep the reference prediction target fixed. Compare each of five alternative orders to the reference using probability total variation and signed profile L1 distance. IG uses 64 midpoint steps. Sum signed features within each modality before dividing by the sum of absolute modality sums. Retain each script's near-zero handling. Multi-reference IG averages signed attributions over four complete training references before normalization. The first draw uses 20261122 and the second 20261123. H2_5j independently resamples seeds and participants 10,000 times for E02–E01 and T01–E01 contrasts under both references and their interactions.
 
@@ -46,7 +46,7 @@ The researcher reported that all four E02 checkpoint digests matched the pinned 
 
 E20c is the unchanged historical evaluator. Its locked test covers four H1 prediction models and only E01/E02 attributions. Its analysis merged displacement scalars but omitted reference profiles required by later calculations. Do not rerun test inference to repair this join. E23b retains both reference profiles and reads saved per-order predictions and attributions without inference. It checks completeness, hashes and output collisions. Its paired bootstrap averages E02 minus E01 within participant across orders and fixed seeds, then resamples 164 participants 10,000 times with RNG seed 20261122 for percentile intervals.
 
-Historical verification requires the private H1 frozen manifest, E21 evaluator lock, every original frozen input and the original saved tables. This includes the original E12b and E13–E15 sources named by the lock. These are historical verification inputs outside the public workflow. The E21 lock generator was not located. In an authorized archival workspace only, provide H1_FROZEN_MANIFEST_SHA256 through a private environment from the original trusted E23b pin, independently of the manifest being checked. E23b refuses an absent pin and checks it against both the E21 record and the manifest digest. Never regenerate locks or infer the trusted pin from the file being tested. Public files alone cannot satisfy these checks.
+Historical verification requires the private H1 frozen manifest, E21 evaluator lock, every original frozen input and the original saved tables. This includes the original E12b and E13–E15 sources named by the lock. These are historical verification inputs outside the public workflow. The E21 lock generator was not located. In an authorized archival workspace only, provide H1_FROZEN_MANIFEST_SHA256 through a private environment from the original trusted E23b pin, independently of the manifest being checked. E23b refuses an absent pin and checks it against both the E21 record and the manifest digest. Never regenerate locks or infer the trusted pin from the file being tested. Repository files alone cannot satisfy these checks.
 
 ### Required historical layout
 
@@ -72,7 +72,7 @@ The synthetic test copies the evaluator, normalization script and configuration 
 | Figures 1–2 | Workflow and experimental design schematics in `figures/generate_figure1.py` and `figures/generate_figure2.py` |
 | Figures 3–5 | Rendered by `figures/generate_result_figures.py` from the archived aggregate CSV. Calculation sources are E23b/H2_2n, H2_4b/H2_5 series and A5/H3 respectively |
 
-Also missing are descriptive class recall, multiclass Brier score, ECE-10, PET-majority controls, chance-adjusted kappa and the seed-123 GI feature-cancellation and feature-level absolute aggregation diagnostic. Recover definitions and original implementations before claiming complete reproduction. Redrawing a panel does not reproduce its upstream analysis.
+Also missing are descriptive class recall, multiclass Brier score, ECE-10, PET-majority controls, chance-adjusted kappa and the seed-123 GI feature-cancellation and feature-level absolute aggregation diagnostic. The final source search did not locate complete implementations. Before submission, disclose these gaps to the editor and clarify the definitions and coverage in the manuscript. Full reproduction remains unverified. Redrawing a panel does not reproduce its upstream analysis.
 
 ## Changes relative to the 38 original files
 
@@ -91,7 +91,7 @@ Added examples/synthetic.py and tests/test_synthetic.py, allowlisted those two f
 
 ## Figure reproduction
 
-The six files under `figures/` are unchanged copies from the supplied source archive. The archived figure README uses question marks in some ranges. Read “2?5” as Figures 2–5 and “3?5” as Figures 3–5. Run its commands from that directory in separate environments. The study requirements at the repository root are independent.
+The three scripts and aggregate CSV match the supplied figure source archive. Documentation and dependency comments have been clarified. Run its commands from that directory in separate environments. The study requirements at the repository root are independent.
 
 | Figure | Archived interpreter | Matplotlib | NumPy |
 |---|---|---|---|
@@ -110,6 +110,6 @@ The figure requirements select no packages on other Python versions. All three s
 | 5B | Validation, top-1 ablation agreement | 6 |
 | 5C | Validation, signed deletion midrank | 6 |
 
-The integration check rendered ten outputs in a temporary directory with Python 3.12.3, Matplotlib 3.11.2 and NumPy 2.5.4. The archived interpreter environments were unavailable. At a 900-pixel comparison scale, PDFs for Figures 2–5 matched the archived PDF renderings. Figure 1 differed visually at that scale but its extracted text matched after whitespace normalization. Use its archived environment for final comparison. The four PNG dimensions matched and their file bytes differed. No rendered artifacts are distributed.
+The integration check rendered ten outputs in a temporary directory with Python 3.12.3, Matplotlib 3.11.2 and NumPy 2.5.4. The archived interpreter environments were unavailable. At a 900-pixel comparison scale, PDFs for Figures 2–5 matched the archived PDF renderings. Figure 1 differed visually at that scale but its extracted text matched after whitespace normalization. A repeat comparison using Poppler at 900 pixels confirmed this difference. The archived Figure 1 PDF identifies Matplotlib 3.8.4 and the new PDF identifies 3.11.2. Both embed DejaVu Sans regular and bold, with different font subsets. Layout-aware extracted text matches after removing whitespace. Neither a font substitution nor a single cause has been established. Compare again in the archived environment before substituting a new Figure 1. The four PNG dimensions matched and their file bytes differed. No rendered artifacts are distributed.
 
 The CSV was checked for unique panel/model/metric combinations, expected model coverage, numeric bounds, standard deviation availability and agreement of shared means across panels. The plots preserve the supplied values. No underlying statistical estimates were recomputed. The schematics summarize the design. Locked-test IG applies to E01 and E02 only, and the Figure 2 control labels do not supply the missing analysis scripts.

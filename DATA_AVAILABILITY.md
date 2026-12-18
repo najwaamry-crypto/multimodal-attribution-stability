@@ -1,6 +1,8 @@
 # Data availability
 
-This distribution contains source and configuration only. Access to ADNI resources and derived study artifacts must be arranged separately through the applicable access process and study custodians. The code grants no data access. The original imaging pipelines, supervised upstream encoder, embedding extraction and split generation are outside this release.
+The [Alzheimer’s Disease Neuroimaging Initiative (ADNI)](https://adni.loni.usc.edu/) controls access to the underlying data. Follow ADNI’s data access process and applicable agreements. Authorization to use ADNI does not supply the study-specific embeddings, partitions or checkpoints. De-identification alone does not authorize redistribution.
+
+This package includes software, configuration, documentation and aggregate plotting values. Access to ADNI resources and derived study artifacts must be arranged separately through the applicable access process and study custodians. The code grants no data access. The original imaging pipelines, supervised upstream encoder, embedding extraction and split generation are outside this release.
 
 ## Authorized local inputs
 
@@ -8,7 +10,7 @@ Use a private working copy. These paths are relative to its root.
 
 | Path | Contract |
 |---|---|
-| `data/embeddings_v1/embeddings_adni_822_v1.npz` | Frozen numeric arrays named `mri`, `pet`, `clinical` with shapes (822,128), (822,128), (822,32) |
+| `data/embeddings_v1/embeddings_adni_822_v1.npz` | Frozen MRI, FDG-PET and clinical numeric arrays named `mri`, `pet`, `clinical` with shapes (822,128), (822,128), (822,32) |
 | `data/embeddings_v1/embeddings_index_v1.csv` | One row per observation in exactly the array order. Required columns are `RID` (unique numeric key), `split` (train, val, test) and `diagnosis` (CN, MCI, Dementia) |
 | `data/processed/embeddings_h1_normalized_v1.npz` | Prepared arrays with the same keys and alignment |
 

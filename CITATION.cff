@@ -1,10 +1,11 @@
 cff-version: "1.2.0"
-message: "Draft metadata. Obtain the author-approved citation before citing this software."
+message: "Manuscript in preparation for Neuroinformatics. Proposed v1.0.0 is pending release. Cite the exact commit used."
 type: software
 title: "Attribution Stability and Latent-Space Perturbation Agreement in Multimodal Alzheimer's Disease Classification"
 authors:
   - given-names: "Najwa"
     family-names: "Amry"
+    orcid: "https://orcid.org/0009-0000-7315-5116"
   - given-names: "Soufiane"
     family-names: "Hamida"
   - given-names: "Abdelaziz"

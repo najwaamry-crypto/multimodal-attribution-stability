@@ -1,10 +1,18 @@
 # Attribution Stability and Latent-Space Perturbation Agreement in Multimodal Alzheimer's Disease Classification
 
-Research code for a Neuroinformatics submission. **Reproducibility starts from frozen MRI, PET and clinical embeddings.** The repository includes aggregate figure values. It contains no participant records or trained models.
+Research software for a manuscript in preparation for *Neuroinformatics*. **Proposed version v1.0.0 is unreleased.** **Reproducibility starts from frozen MRI, FDG-PET and clinical embeddings.** The repository includes aggregate figure values. It contains no participant records or trained models.
 
-The code asks how a change in modality presentation order affects prediction probabilities and modality attributions. It also compares attribution rankings with changes in target logits after zeroing modality embeddings. Agreement measures a response to this specific latent-space intervention. It does not establish biological causation or clinical validity.
+Similar predictions can conceal different explanations. This study evaluates existing fusion architectures and asks three questions.
+
+- **Within-checkpoint stability.** With weights and target fixed, how much do predictions and signed modality attributions change across the six input orders?
+- **Cross-seed reproducibility.** How closely do attribution profiles agree across independently trained checkpoints for a common target?
+- **Latent-space perturbation agreement.** Do attribution rankings agree with target-logit changes after zeroing individual embeddings or progressively deleting modalities?
+
+These comparisons establish neither causal faithfulness nor clinical validity. The package introduces no new Mamba architecture.
 
 ## Study design
+
+The study used 822 ADNI participants and training seeds 7, 19, 123 and 2026. Reproduction begins after image acquisition, preprocessing and feature extraction.
 
 | Partition | Participants | Scope |
 |---|---:|---|
@@ -12,7 +20,13 @@ The code asks how a change in modality presentation order affects prediction pro
 | Exploratory validation | 82 | Checkpoint selection and six-model comparisons |
 | Locked test | 164 | Predictions for E01, E02, E08 and E09. Attribution for E01 and E02 only |
 
-E01 and E02 use Mamba-2 with fixed and randomized minibatch order, respectively. E08 and E09 use order-invariant averaging at widths 128 and 273. T01 and T02 use a Transformer with and without learned position embeddings. All six multiseed implementations select by **reference-order validation macro-AUC**. The researcher verified this criterion for all four E02 checkpoints. The historical seed-42 pilot used a different criterion and is excluded.
+E01 and E02 use Mamba-2 with fixed modality order and modality order randomized per minibatch, respectively. E08 and E09 are Deep Sets and parameter-matched Deep Sets with order-invariant averaging at widths 128 and 273. T01 and T02 use a Transformer with and without learned position embeddings. All six multiseed implementations select by **reference-order validation macro-AUC**. The researcher verified this criterion for all four E02 checkpoints. The historical seed-42 pilot used six-order mean AUC and is excluded.
+
+## Repository map
+
+- `configs/` provides the shared pilot template. The multiseed trainers override its seed.
+- `src/` prepares frozen embeddings. `scripts/multiseed/` contains H1 trainers and `scripts/` contains Transformer training, evaluation, attribution and perturbation analyses.
+- `examples/` and `tests/` use synthetic inputs. `figures/` contains standalone renderers and aggregate values.
 
 ## Installation
 
@@ -36,7 +50,7 @@ CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 python -B examples/synthetic.py
 CUDA_VISIBLE_DEVICES="" OMP_NUM_THREADS=1 python -B -m unittest discover -s tests -v
 ```
 
-The example uses a linear score on three small tensors. Signed Integrated Gradients (IG) and single-modality zero-ablation effects should both be 3, −2 and 1 in MRI, PET and clinical order. The expected completeness error is zero. Both deletion midranks are 0.6. These numbers describe the toy function only.
+The example uses a linear score on three small tensors. Signed Integrated Gradients (IG) and single-modality zero-ablation effects should both be 3, −2 and 1 in MRI, FDG-PET and clinical order. The expected completeness error is zero. Both deletion midranks are 0.6. These numbers describe the toy function only.
 
 **Tested locally** with the existing environment on CPU. Five tests cover dynamic source targets, all six orders, invariant fusion and the position-free Transformer, train-only normalization, evaluator path and model-state loading, IG, Gradient × Input, ablation, deletion scores and tie-aware ranks. The evaluator test uses temporary files and untrained states. It checks rejection of an absent lock.
 
@@ -46,7 +60,7 @@ The example uses a linear score on three small tensors. Signed Integrated Gradie
 
 Review [Data availability](DATA_AVAILABILITY.md) before providing any local inputs. Work in a private copy. For frozen unnormalized arrays and an aligned index, start with `python src/prepare_embeddings_h1.py`. Skip that step if the original normalized archive is already available. Follow the [execution sequence and historical prerequisites](REPRODUCIBILITY.md) for all subsequent steps. Run scripts from the repository root because H2_5j and H3_1 resolve paths from the working directory. Several scripts start computation at import time.
 
-The historical test evaluator is preserved for provenance. Its original analysis join is incomplete. E23b corrects that join from existing private tables without new inference. The public source alone cannot reproduce the locked workflow.
+The historical test evaluator is preserved for provenance. Its original analysis join is incomplete. E23b corrects that join from existing private tables without new inference. The distributed source alone cannot reproduce the locked workflow.
 
 ## Redraw manuscript Figures 1–5
 
@@ -60,4 +74,6 @@ Figures 1 and 2 are self-contained diagrams. Figures 3–5 use [46 archived aggr
 - Table 3 across-seed reporting script, class recall, multiclass Brier score and ECE-10.
 - PET-majority controls, chance-adjusted kappa and the seed-123 GI cancellation and feature-level absolute aggregation diagnostic.
 
-See [citation metadata](CITATION.cff) for author order. No license has been selected.
+## Citation and rights
+
+See [CITATION.cff](CITATION.cff) for the manuscript title and authors. Cite the exact software commit used. No publication DOI or approved software license is supplied. ADNI access requires separate authorization. See [data restrictions](DATA_AVAILABILITY.md) and [proposed release notes](RELEASE_NOTES_v1.0.0.md).

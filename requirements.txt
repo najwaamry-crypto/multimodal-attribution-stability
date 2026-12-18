@@ -1,3 +1,4 @@
+# Research snapshot for synthetic checks, not a historical lock. Figure pins are separate.
 # Local environment snapshot, CPython 3.12.3. See REPRODUCIBILITY.md.
 # Provision the CUDA 12.8 torch wheel from a trusted source first.
 torch==2.11.0+cu128

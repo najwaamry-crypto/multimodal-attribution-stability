@@ -59,3 +59,5 @@
 !/figures/generate_figure2.py
 !/figures/generate_result_figures.py
 !/figures/requirements.txt
+!/CHANGELOG.md
+!/RELEASE_NOTES_v1.0.0.md
