@@ -1,0 +1,11 @@
+cff-version: "1.2.0"
+message: "Draft metadata. Obtain the author-approved citation before citing this software."
+type: software
+title: "Attribution Stability and Latent-Space Perturbation Agreement in Multimodal Alzheimer's Disease Classification"
+authors:
+  - given-names: "Najwa"
+    family-names: "Amry"
+  - given-names: "Soufiane"
+    family-names: "Hamida"
+  - given-names: "Abdelaziz"
+    family-names: "Daaif"

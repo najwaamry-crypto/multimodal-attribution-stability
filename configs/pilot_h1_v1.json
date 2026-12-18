@@ -1,0 +1,41 @@
+{
+  "experiment": "H1_modality_order_pilot",
+  "version": "1.0",
+  "seed": 42,
+  "data": {
+    "embeddings": "data/processed/embeddings_h1_normalized_v1.npz",
+    "index": "data/embeddings_v1/embeddings_index_v1.csv",
+    "modalities": ["mri", "pet", "clinical"],
+    "input_dims": {
+      "mri": 128,
+      "pet": 128,
+      "clinical": 32
+    },
+    "num_classes": 3
+  },
+  "model": {
+    "type": "Mamba2",
+    "d_model": 128,
+    "d_state": 64,
+    "d_conv": 4,
+    "expand": 2,
+    "headdim": 64,
+    "use_mem_eff_path": false,
+    "explicit_positional_encoding": false,
+    "pooling": "mean"
+  },
+  "training": {
+    "epochs": 50,
+    "batch_size": 16,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.0001,
+    "patience": 10,
+    "primary_validation_metric": "macro_auc"
+  },
+  "evaluation": {
+    "fixed_weights": true,
+    "permutations": "all_six",
+    "preserve_modality_identity": true,
+    "test_locked": true
+  }
+}

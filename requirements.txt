@@ -1,0 +1,20 @@
+# Local environment snapshot, CPython 3.12.3. See REPRODUCIBILITY.md.
+# Provision the CUDA 12.8 torch wheel from a trusted source first.
+torch==2.11.0+cu128
+numpy==2.5.4
+pandas==3.1.1
+scikit-learn==1.9.1
+mamba-ssm==2.3.2.post1
+
+# Observed supporting packages. This is not a full transitive lock.
+scipy==1.18.1
+triton==3.6.0
+nvidia-cuda-runtime-cu12==12.8.90
+tilelang==0.1.8
+apache-tvm-ffi==0.1.9
+quack-kernels==0.6.5
+ninja==1.13.2
+einops==0.8.2
+transformers==5.23.0
+packaging==26.3
+setuptools==78.1.0
